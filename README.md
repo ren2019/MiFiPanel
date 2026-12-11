@@ -1,8 +1,30 @@
 # MiFiPanel
 
-随身热点的状态与诊断面板。一款可安装的 Web 应用，用来查看已运行 OpenUI 的中兴 U60 Pro（MU5250）的电量、流量、蜂窝信号和温度，对照实时曲线并导出诊断 CSV。
+**随身热点的电量、信号和网速，打开手机就能看。**
 
-MiFiPanel is a mobile-friendly status and diagnostics PWA for hotspots running OpenUI. It includes a local demo you can use without hardware.
+网速突然掉下来？把速率曲线和掉线恢复、小区切换的时间对在一起看。热点里的 SIM 卡收到验证码，也可以在手机上查看并复制。
+
+面向已部署 OpenUI 的中兴 U60 Pro（MU5250）。MiFiPanel 是一款可安装的 Web 应用，也提供无需设备的本地演示。
+
+MiFiPanel is a mobile-friendly status and diagnostics PWA for hotspots running OpenUI.
+
+[本地体验（无需设备）](#无设备体验) · [查看兼容性与接入方式](#兼容性与设备接入)
+
+| 状态首页 · 演示数据 | 实时诊断 · 演示数据 |
+| --- | --- |
+| <img src="docs/images/status-demo.png" width="310" alt="MiFiPanel 状态首页，显示电量、充电状态、上下行速率和 5G 信号"> | <img src="docs/images/diagnostics-demo.png" width="310" alt="MiFiPanel 实时诊断，显示下行速率曲线、掉线和小区变化事件以及 CSV 导出入口"> |
+
+## 产品亮点
+
+- **出门前，先看看热点的电量和流量。** 在手机上查看电量、充电状态、温度和已用流量。
+- **网速掉下来时，回看当时发生了什么。** 切换 5、15、30、60 分钟窗口，对照上下行速率与连接事件，也可导出当前窗口的 CSV。
+- **热点收到的验证码，手机上直接复制。** 登录设备后查看、搜索 SIM 短信，复制识别出的验证码。
+
+  <img src="docs/images/sms-demo.png" width="240" alt="MiFiPanel 的 SIM 短信详情，显示识别出的演示验证码和复制按钮">
+
+  设备 SIM 短信 · 演示数据
+
+- **手头没有设备，也能试完整流程。** 用内置演示打开状态页、回看诊断和试用短信界面。
 
 ## 无设备体验
 
@@ -24,7 +46,7 @@ OPENUI_TARGET=http://127.0.0.1:9091 npm run preview -- --host 127.0.0.1 --port 4
 
 打开 [localhost:4173](http://localhost:4173/)。状态页会自动读取模拟设备。进入「短信」查看登录流程，演示密码为 `demo`。在「诊断」页可查看曲线和导出 CSV。
 
-## 连接设备
+## 兼容性与设备接入
 
 MiFiPanel 是客户端。设备需要已有兼容的 OpenUI agent 或 zwrt-datad 服务，并能从托管 PWA 的主机访问。请先查阅对应设备端项目的安装和固件说明。
 
