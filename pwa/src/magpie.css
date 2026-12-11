@@ -1,0 +1,119 @@
+:root[data-theme] {
+  --control-height: 44px;
+  --type-caption: 13px;
+  --type-control: 14px;
+  --type-body: 15px;
+  --type-title: 24px;
+}
+
+[data-theme] body { font-size: var(--type-body); }
+[data-theme] :is(.detail-head h1, .screen-head h1, .hero-head h1) {
+  font-size: var(--type-title);
+  line-height: 1.22;
+}
+[data-theme] :is(.card-title, .page-group h2, .field > span, .field-label, .small, .diag-meta, .hint-box, .stat-label, .stat-hint) {
+  font-size: var(--type-caption);
+}
+[data-theme] .card-title { letter-spacing: 0; }
+[data-theme] .list-row strong { font-size: var(--type-body); }
+[data-theme] .list-row { min-height: 48px; }
+[data-theme] .bottom-nav a { min-height: 48px; font-size: 12px; }
+[data-theme] :is(.primary, .subtle-button, .icon-button, .ghost, .diag-button, .diag-windows button) {
+  font-size: var(--type-control);
+  min-height: var(--control-height);
+  line-height: 1.25;
+}
+[data-theme] :is(.field > input:not([type="range"]), .field > select) {
+  min-height: var(--control-height);
+  padding: 8px 12px;
+  font-size: 16px;
+}
+[data-theme] label:has(> :is(input[type="checkbox"], button[role="checkbox"])) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--control-height);
+  font-size: var(--type-control);
+}
+[data-theme] .cellular-bands label {
+  min-width: 56px;
+  justify-content: center;
+  padding: 4px 6px;
+}
+[data-theme] .cellular-bands { gap: 4px; }
+
+:root[data-theme] {
+  --bg: var(--background);
+  --card: var(--magpie-card-base);
+  --bg-elev: var(--sidebar);
+  --ink: var(--foreground);
+  --app-muted: var(--muted-foreground);
+  --line: var(--border);
+  --app-accent: var(--primary);
+  --accent-ink: var(--primary-foreground);
+  --accent-soft: var(--accent);
+  --magpie-tint: 0%;
+  --shadow: none;
+  --radius: 7px;
+  --type-body: 14px;
+}
+[data-theme] body { font-family: var(--font-sans), "PingFang SC", sans-serif; }
+[data-theme] .card { border-radius: 10px; }
+[data-theme] .screen { gap: 12px; }
+[data-theme] .bottom-nav { background: var(--card); }
+[data-theme] .bottom-nav a[aria-current] {
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 7px;
+}
+[data-theme] .bottom-nav a[aria-current] svg { color: var(--app-accent); }
+[data-theme] :is(.mp-button.primary, .mp-button.subtle-button, .mp-button.icon-button, .mp-button.ghost, .mp-button.diag-button) {
+  border-radius: var(--radius);
+  padding-block: 0;
+  font-weight: 600;
+}
+[data-theme] :is(.mp-button.subtle-button, .mp-button.icon-button, .mp-button.diag-button) {
+  background: var(--card);
+  border-color: var(--input);
+}
+[data-theme] :is(.mp-button.subtle-button, .mp-button.icon-button, .mp-button.diag-button):hover:enabled {
+  background: var(--accent);
+}
+[data-theme] .mp-button.ghost.danger-text { color: var(--destructive); }
+[data-theme] .field > :is(.mp-input, .mp-native-select) {
+  border-radius: var(--radius);
+  background: var(--card);
+  border-color: var(--input);
+}
+[data-theme] .search-field .mp-input { font-size: 16px; }
+[data-theme] .mp-checkbox { box-shadow: none; }
+[data-theme] .cellular-bands label:has([aria-checked="true"]) {
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+[data-theme] .mp-toggle-group.diag-windows {
+  max-width: 344px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--muted);
+}
+[data-theme] .mp-toggle-group.diag-windows .mp-toggle { border-radius: 6px; }
+[data-theme] .mp-toggle-group.diag-windows .mp-toggle[data-state="on"] { color: var(--primary); }
+
+.device-profile-actions { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.device-profile-actions .icon-button { width: 44px; }
+.device-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--accent-soft);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1;
+}
+.device-dialog { width: min(420px, calc(100% - 24px)); }
+.device-dialog-form { display: grid; gap: 12px; }
+[data-theme] .device-dialog .primary.mp-button--destructive { background: var(--destructive); color: var(--destructive-foreground); }

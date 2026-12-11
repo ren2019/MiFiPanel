@@ -1,0 +1,75 @@
+.appearance-options {
+  margin: 0;
+  min-width: 0;
+  padding: 9px 12px 12px;
+}
+.appearance-options legend {
+  padding-inline: 4px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.appearance-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.appearance-accents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.appearance-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.appearance-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--app-accent);
+}
+.appearance-logo::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-ink);
+  mask: url('/icons/mifipanel-v1-mark.svg') center / contain no-repeat;
+}
+.appearance-choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.appearance-choice:has(:checked) {
+  border-color: var(--app-accent);
+  background: var(--accent-soft);
+}
+.appearance-choice:has(:focus-visible) {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.appearance-choice input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--app-accent);
+}
+.appearance-choice input:focus-visible { outline: none; }
+.appearance-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+}
+
+@media (max-width: 370px) {
+  .appearance-choices:not(.appearance-accents) { grid-template-columns: 1fr; }
+}
