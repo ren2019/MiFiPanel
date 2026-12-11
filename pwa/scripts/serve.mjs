@@ -54,14 +54,21 @@ http
       return proxy(req, res, new URL(req.url.slice('/datad'.length), DATAD));
     }
 
-    const url = new URL(req.url, 'http://localhost');
-    let file = path.join(DIST, decodeURIComponent(url.pathname));
-    if (url.pathname === '/' || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      file = path.join(DIST, 'index.html');
+    let file;
+    try {
+      const url = new URL(req.url, 'http://localhost');
+      file = path.resolve(DIST, `.${decodeURIComponent(url.pathname)}`);
+    } catch {
+      res.writeHead(400).end('bad request');
+      return;
     }
-    if (!file.startsWith(DIST)) {
+    const relative = path.relative(DIST, file);
+    if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
       res.writeHead(403).end('forbidden');
       return;
+    }
+    if (relative === '' || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      file = path.join(DIST, 'index.html');
     }
     fs.readFile(file, (err, data) => {
       if (err) {

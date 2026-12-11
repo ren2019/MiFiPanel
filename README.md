@@ -8,7 +8,7 @@
 
 MiFiPanel is a mobile-friendly status and diagnostics PWA for hotspots running OpenUI.
 
-[本地体验（无需设备）](#无设备体验) · [查看兼容性与接入方式](#兼容性与设备接入)
+[下载 MiFiPanel](https://github.com/ren2019/MiFiPanel/releases/latest) · [安装指南](docs/INSTALL.md) · [本地体验（无需设备）](#无设备体验)
 
 | 状态首页 · 演示数据 | 实时诊断 · 演示数据 |
 | --- | --- |
@@ -25,6 +25,10 @@ MiFiPanel is a mobile-friendly status and diagnostics PWA for hotspots running O
   设备 SIM 短信 · 演示数据
 
 - **手头没有设备，也能试完整流程。** 用内置演示打开状态页、回看诊断和试用短信界面。
+
+## 安装
+
+在 U60 Pro 上安装与设备固件匹配的 OpenUI 后，从 [GitHub Releases](https://github.com/ren2019/MiFiPanel/releases/latest) 下载 MiFiPanel ZIP。电脑解压后用 Node.js 启动网页，再用浏览器安装 PWA。手机安装需要可访问的 HTTPS 地址。 [设备端、电脑端与手机端安装指南](docs/INSTALL.md)
 
 ## 无设备体验
 
