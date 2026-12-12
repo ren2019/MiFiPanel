@@ -13,7 +13,7 @@ MiFiPanel 是管理界面。随身 Wi‑Fi 上运行 OpenUI，电脑上运行 Mi
 ## 2. 下载并启动 MiFiPanel
 
 1. 在电脑上安装 [Node.js](https://nodejs.org/en/download/)，选择 22.12 或更新的 LTS 版本。
-2. 从 [MiFiPanel Releases](https://github.com/ren2019/MiFiPanel/releases/latest) 下载资产 `MiFiPanel-v0.1.0.zip`，解压并在 `MiFiPanel` 目录打开终端。ZIP 已包含构建好的网页和本地服务，可直接启动。
+2. 从 [MiFiPanel Releases](https://github.com/ren2019/MiFiPanel/releases/latest) 下载 `MiFiPanel-v<版本号>.zip`，解压并在 `MiFiPanel` 目录打开终端。ZIP 已包含构建好的网页和本地服务，可直接启动。
 3. 电脑连上随身 Wi‑Fi，或者确认电脑能访问 OpenUI agent。默认 agent 地址为 `http://192.168.0.1:9090`。运行以下命令：
 
    ```sh
@@ -63,4 +63,10 @@ tailscale serve --bg http://127.0.0.1:4173
 
 ## 校验下载
 
-Release 同时提供 `MiFiPanel-v0.1.0.zip.sha256`。在 ZIP 和校验文件所在目录，可用 macOS 的 `shasum -a 256 -c MiFiPanel-v0.1.0.zip.sha256` 或 Linux 的 `sha256sum -c MiFiPanel-v0.1.0.zip.sha256` 校验。Windows PowerShell 可用 `Get-FileHash .\MiFiPanel-v0.1.0.zip -Algorithm SHA256`，将输出与校验文件中的值比较。
+从同一个 Release 下载 ZIP 和同名的 `.zip.sha256` 文件。在这两个文件所在的目录运行下列命令，按实际文件名替换示例里的 `v0.1.0`。
+
+- macOS：`shasum -a 256 -c MiFiPanel-v0.1.0.zip.sha256`
+- Linux：`sha256sum -c MiFiPanel-v0.1.0.zip.sha256`
+- Windows PowerShell：`Get-FileHash .\MiFiPanel-v0.1.0.zip -Algorithm SHA256`。将输出与校验文件中的值比较。
+
+解压后可在 `VERSION` 文件查看版本号。记录 Release tag 和 ZIP 的 SHA-256，之后可以确认部署用的是哪一份安装包。

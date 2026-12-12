@@ -73,6 +73,8 @@ PWA 生产部署使用可信 HTTPS，并同源转发设备 API。OpenUI 使用 `
 
 ## 开发与验证
 
+发布和本机构建的编号见[版本规则](docs/VERSIONING.md)。
+
 ```sh
 cd pwa
 npm ci
